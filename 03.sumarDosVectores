@@ -1,0 +1,24 @@
+JMP start
+
+vecA: DB 2,4,6
+vecB: DB 1,3,5
+vecRes: DB 0,0,0
+
+start:
+MOV C, vecA
+MOV D, vecB
+MOV E, vecRes
+MOV B, 3
+
+loop:
+MOV A, [C]
+ADD A, [D]
+MOV [E], A
+
+INC C
+INC D
+INC E
+DEC B
+JNZ loop
+
+HLT
